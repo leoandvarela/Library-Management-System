@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VareLibrary - Editar Análise</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9; 
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 5px; }
+        h2 { color: #34495e; text-align: center; margin-bottom: 25px; }
+        hr { border: 0; height: 1px; background: #ccc; width: 100%; max-width: 600px; margin: 20px 0; }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            margin-top: 10px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        label { font-weight: bold; color: #34495e; margin-bottom: 8px; display: block; }
+        .form-control {
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; 
+            box-sizing: border-box; font-size: 1em; transition: border-color 0.3s;
+        }
+        .form-control:focus {
+            border-color: #3498db; outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+        textarea.form-control { resize: vertical; min-height: 100px; }
+        .col-4, .col-6, .col-8 { width: 100% !important; }
+
+        .btn {
+            display: inline-block; padding: 10px 20px; text-decoration: none; border-radius: 5px;
+            font-size: 1em; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease, transform 0.1s ease;
+            text-align: center; border: none;
+        }
+        .btn-info { background-color: #3498db; color: white; margin-right: 10px; }
+        .btn-info:hover { background-color: #2980b9; transform: translateY(-1px); }
+        .btn-secondary { background-color: #95a5a6; color: white; margin-top: 10px; }
+        .btn-secondary:hover { background-color: #7f8c8d; transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VareLibrary</h1>
+        <hr>
+        <h2>Editar Análise</h2>
+
+        <form th:action="@{/salvarAnalise}" th:object="${analise}" method="POST">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label for="livro">Livro Avaliado:</label>
+                <select th:field="*{livro.id}" id="livro" class="form-control mb-4 col-6" required>
+                    <option value="">Selecione um Livro</option>
+                    <option th:each="livro : ${livros}" 
+                            th:value="${livro.id}" 
+                            th:text="${livro.titulo}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nota">Nota (0.0 a 5.0):</label>
+                <input type="number" th:field="*{nota}" id="nota" step="0.1" min="0" max="5" 
+                       class="form-control mb-4 col-4" placeholder="Nota" required>
+            </div>
+
+            <div class="form-group">
+                <label for="comentario">Comentário:</label>
+                <textarea th:field="*{comentario}" id="comentario" rows="4" 
+                          class="form-control mb-4 col-8" placeholder="Comentário da Análise"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-info col-2">Atualizar Análise</button>
+        </form>
+
+        <hr>
+        <a th:href="@{/verAnalise}" class="btn btn-secondary">Voltar para a lista de análises</a>
+    </div>
+
+    <script type="text/javascript" th:src="@{/validacao-analise.js}"></script> 
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Análises de Livros</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9; 
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px; 
+            margin-right: 10px;
+            margin-bottom: 20px; 
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-add {
+            background-color: #2ecc71; 
+            color: white;
+            border: 1px solid #2ecc71;
+        }
+
+        .btn-add:hover {
+            background-color: #27ae60;
+            transform: translateY(-1px); 
+        }
+
+        .btn-view {
+            background-color: #95a5a6; 
+            color: white;
+            border: 1px solid #95a5a6;
+        }
+        
+        .btn-view:hover {
+            background-color: #7f8c8d;
+            transform: translateY(-1px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+            margin-top: 20px;
+        }
+
+        thead tr {
+            background-color: #3498db;
+            color: white;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #dddddd;
+            vertical-align: top;
+        }
+        
+        tbody tr:nth-of-type(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tbody tr:hover {
+            background-color: #e8f6fd;
+            cursor: default; 
+        }
+        
+        td:nth-child(3) {
+            max-width: 400px;
+            white-space: normal;
+        }
+
+        .btn-action { 
+            display: inline-block;
+            padding: 5px 10px;
+            margin-right: 5px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85em; 
+            transition: background-color 0.3s ease;
+            box-shadow: none; 
+        }
+
+        .btn-edit {
+            background-color: #f39c12; 
+            color: white;
+            border: 1px solid #f39c12;
+        }
+
+        .btn-edit:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c; 
+            color: white;
+            border: 1px solid #e74c3c;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Análises e Avaliações</h1>
+    
+    <a th:href="@{/adicionarAnalise}" class="btn btn-add">Adicionar Nova Análise</a>
+    <a th:href="@{/}" class="btn btn-view">Voltar para Livros</a>
+
+    <h2>Lista de Análises</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Livro Avaliado</th>
+                <th>Nota (0-5)</th>
+                <th>Comentário</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="analise : ${allemplist}">
+                <td th:text="${analise.livro.titulo}">Título do Livro</td>
+                <td th:text="${analise.nota}">4.5</td>
+                <td th:text="${analise.comentario}">Ótimo Livro!</td>
+                <td>
+                    <a th:href="@{/mostrarAnaliseAtualizado/{id}(id=${analise.id})}" class="btn-action btn-edit">Editar</a>
+                    
+                    <a th:href="@{/deletarAnalise/{id}(id=${analise.id})}" class="btn-action btn-delete" 
+                       onclick="return confirm('Tem certeza que deseja excluir esta análise?');">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

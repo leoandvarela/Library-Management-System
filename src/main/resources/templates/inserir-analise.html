@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Adicionar Análise</title>
+    <style>   
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9; 
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db; 
+            padding-bottom: 10px;
+            width: 100%;
+            max-width: 600px; 
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px; 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); 
+            width: 100%;
+            max-width: 600px; 
+            margin-top: 20px;
+        }
+
+        form {
+            display: grid;
+            gap: 15px; 
+        }
+
+        label {
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 5px;
+            display: block; 
+        }
+        
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3498db; 
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+
+        textarea {
+            resize: vertical; 
+            min-height: 100px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background-color: #2ecc71; 
+            color: white;
+            border: none;
+            margin-right: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #27ae60;
+            transform: translateY(-1px);
+        }
+        
+        .btn-cancel {
+            background-color: #e74c3c; 
+            color: white;
+            border: none;
+        }
+
+        .btn-cancel:hover {
+            background-color: #c0392b;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <h1>Adicionar Nova Análise</h1>
+    
+    <div class="container">
+        <form action="#" th:action="@{/salvarAnalise}" th:object="${analise}" method="POST">
+            
+            <label for="livro">Livro:</label>
+            <select th:field="*{livro}" id="livro" required>
+                <option value="">Selecione um Livro</option>
+                <option th:each="livro : ${livros}" 
+                        th:value="${livro.id}" 
+                        th:text="${livro.titulo}">Nome do livro</option>
+            </select>
+
+            <label for="nota">Nota (0.0 a 5.0):</label>
+            <input type="number" th:field="*{nota}" id="nota" step="0.1" min="0" max="5" required>
+
+            <label for="comentario">Comentário:</label>
+            <textarea th:field="*{comentario}" id="comentario" placeholder="Escreva seu comentário aqui"></textarea>
+            
+            <div style="margin-top: 15px;">
+                <button type="submit" class="btn btn-submit">Salvar Análise</button>
+                <a th:href="@{/verAnalise}" class="btn btn-cancel">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</body>
+	<script type="text/javascript" th:src="@{/validacao-analise.js}"></script> 
+</html>

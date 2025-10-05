@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Catálogo de Livros</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .search-form-container {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-form-container input[type="text"] {
+            padding: 10px;
+            width: 70%;
+            max-width: 400px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        
+        .search-form-container input[type="text"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .btn-search {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-search:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-clear {
+            background-color: #ecf0f1;
+            color: #34495e;
+            border: 1px solid #bdc3c7;
+            padding: 10px 18px;
+            border-radius: 4px;
+            margin-left: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            display: inline-block; 
+        }
+
+        .btn-clear:hover {
+            background-color: #bdc3c7;
+        }
+       
+        .btn-view-analysis {
+            display: inline-block;
+            padding: 10px 18px;
+            margin-bottom: 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background-color: #95a5a6; 
+            color: white;
+            border: 1px solid #95a5a6;
+        }
+        
+        .btn-view-analysis:hover {
+            background-color: #7f8c8d;
+            transform: translateY(-1px);
+        }
+
+        .nav-actions {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+
+        /* Estilos da Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+            margin-top: 20px;
+        }
+        thead tr {
+            background-color: #3498db; 
+            color: white;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        th, td {
+            padding: 12px 15px; 
+            border: 1px solid #dddddd; 
+            vertical-align: top; 
+        }
+        
+        /* Regra Adicionada para Quebra de Palavra e Manter Espaço */
+        td {
+            word-wrap: break-word; /* Quebra palavras muito longas */
+            word-break: break-word;
+            min-width: 80px; /* Largura mínima para evitar colapso total */
+        }
+        
+        tbody tr:nth-of-type(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tbody tr:hover {
+            background-color: #e8f6fd; 
+            cursor: pointer;
+        }
+
+        /* Coluna Sinopse: mantém a largura máxima e permite quebra de linha */
+        td:nth-child(5) {
+            max-width: 250px;
+            white-space: normal; 
+        }
+
+        /* Coluna Ações: garante que os botões caibam */
+        td:nth-child(6) {
+             min-width: 150px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 6px 12px;
+            margin-right: 5px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-edit {
+            background-color: #f39c12;
+            color: white;
+            border: 1px solid #f39c12;
+        }
+
+        .btn-edit:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c; 
+            color: white;
+            border: 1px solid #e74c3c;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b; 
+        }
+    </style>
+</head>
+<body>
+    <h1>VareLibrary</h1>
+    
+    <div class="nav-actions">
+        <a th:href="@{/adicionarLivro}" class="btn-view-analysis" style="background-color: #2ecc71;">Adicionar Novo Livro</a>
+        <a th:href="@{/verAnalise}" class="btn-view-analysis">Ver Análises</a>
+    </div>
+
+    <div class="search-form-container">
+        <form th:action="@{/}" method="GET" class="form-inline">
+            <input type="text" name="q" 
+                   th:value="${searchQuery}" 
+                   placeholder="Buscar por Título ou Autor..." 
+                   class="form-control">
+            
+            <button type="submit" class="btn btn-search">Buscar</button>
+            
+            <a th:href="@{/}" class="btn btn-clear">Limpar Busca</a>
+        </form>
+    </div>
+    <h2 th:if="${searchQuery != null and !searchQuery.isEmpty()}">
+        Resultados da Busca por: <span th:text="'&quot;' + ${searchQuery} + '&quot;'"></span>
+    </h2>
+    <h2 th:unless="${searchQuery != null and !searchQuery.isEmpty()}">
+        Lista Completa de Livros
+    </h2>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Diretor</th>
+                <th>Gênero</th>
+                <th>Ano</th>
+                <th>Sinopse</th> <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="livro : ${allemplist}">
+                <td th:text="${livro.titulo}">Título Exemplo</td>
+                <td th:text="${livro.diretor}">Diretor Exemplo</td>
+                <td th:text="${livro.genero}">Gênero Exemplo</td>
+                <td th:text="${livro.anoLancamento}">2023</td>
+                
+                <td>
+					<span th:if="${livro.sinopse != null}" 
+					      th:text="${#strings.substring(livro.sinopse, 0, #strings.length(livro.sinopse) > 100 ? 100 : #strings.length(livro.sinopse))} + (${#strings.length(livro.sinopse) > 100 ? '...' : ''})">
+					    Prévia da sinopse
+					</span>
+                    <span th:if="${livro.sinopse == null}">N/A</span>
+                </td>
+                
+                <td>
+                    <a th:href="@{/mostrarFormAtualizado/{id}(id=${livro.id})}" class="btn btn-edit">Editar</a>
+                    <a th:href="@{/deletarLivro/{id}(id=${livro.id})}" class="btn btn-delete" 
+                       onclick="return confirm('Tem certeza que deseja excluir este livro?');">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div th:if="${allemplist.empty}" style="text-align: center; margin-top: 20px;">
+        <p th:if="${searchQuery != null and !searchQuery.isEmpty()}" style="color: #e74c3c; font-weight: bold;">
+            Nenhum livro encontrado para a busca "<span th:text="${searchQuery}"></span>".
+        </p>
+        <p th:unless="${searchQuery != null and !searchQuery.isEmpty()}">
+            O catálogo está vazio. Adicione um novo livro!
+        </p>
+    </div>
+</body>
+</html>
